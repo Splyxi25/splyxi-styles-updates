@@ -1,3 +1,19 @@
 {
-  "players": {}
+  "players": {},
+  "roles": {
+    "admin": {
+      "perms": [
+        "freigeben",
+        "ohne_passwort"
+      ],
+      "members": []
+    },
+    "mod": {
+      "perms": [
+        "freigeben",
+        "ohne_passwort"
+      ],
+      "members": []
+    }
+  }
 }
