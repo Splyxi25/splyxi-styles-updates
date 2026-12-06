@@ -4,6 +4,7 @@
     "admin": {
       "perms": [
         "freigeben",
+        "kein_limit",
         "ohne_passwort"
       ],
       "members": []
