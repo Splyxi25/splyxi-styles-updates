@@ -1,14 +1,16 @@
 {
-  "id": 1796663635262,
-  "text": "Eufinni",
-  "color": 16751150,
-  "rainbow": true,
+  "id": 1796669037095,
+  "text": "Joiny ist ein Lolly",
+  "color": 5220607,
+  "rainbow": false,
   "size": 400,
-  "pos": "oben",
+  "pos": "mitte",
   "seconds": 5,
-  "until": 1796667235262,
+  "until": 1796672637095,
   "bold": true,
   "box": false,
   "sound": true,
-  "title": false
+  "title": false,
+  "by": "Splyxi25",
+  "role": "owner"
 }
