@@ -1,0 +1,14 @@
+{
+  "id": 1796663314932,
+  "text": "test",
+  "color": 16751150,
+  "rainbow": false,
+  "size": 200,
+  "pos": "oben",
+  "seconds": 10,
+  "until": 1796666914932,
+  "bold": true,
+  "box": true,
+  "sound": true,
+  "title": true
+}
