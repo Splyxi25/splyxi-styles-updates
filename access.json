@@ -1,5 +1,9 @@
 {
-  "players": {},
+  "players": {
+    "eufinni": {
+      "until": 1796758188133
+    }
+  },
   "roles": {
     "admin": {
       "perms": [
@@ -20,5 +24,6 @@
         "louis_steezer999"
       ]
     }
-  }
+  },
+  "earlyAccess": true
 }
