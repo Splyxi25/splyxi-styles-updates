@@ -1,16 +1,16 @@
 {
-  "id": 1796669115487,
+  "id": 1796669297665,
   "text": "Joiny ist ein Lolly",
   "color": 5220607,
-  "rainbow": false,
+  "rainbow": true,
   "size": 400,
   "pos": "mitte",
   "seconds": 5,
-  "until": 1796672715487,
+  "until": 1796672897665,
   "bold": true,
-  "box": false,
+  "box": true,
   "sound": true,
-  "title": false,
+  "title": true,
   "by": "Splyxi25",
   "role": "owner"
 }
