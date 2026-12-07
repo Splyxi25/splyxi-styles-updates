@@ -1,7 +1,7 @@
 {
   "players": {
     "eufinni": {
-      "blocked": true
+      "until": 1799263794391
     }
   },
   "roles": {
@@ -25,5 +25,5 @@
       ]
     }
   },
-  "earlyAccess": true
+  "earlyAccess": false
 }
