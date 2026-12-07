@@ -1,14 +1,14 @@
 {
-  "id": 1796663330465,
-  "text": "test",
+  "id": 1796663435807,
+  "text": "Eufinni",
   "color": 16751150,
-  "rainbow": false,
-  "size": 200,
+  "rainbow": true,
+  "size": 400,
   "pos": "oben",
-  "seconds": 10,
-  "until": 1796666930465,
+  "seconds": 5,
+  "until": 1796664035807,
   "bold": true,
-  "box": true,
+  "box": false,
   "sound": true,
   "title": true
 }
