@@ -1,5 +1,9 @@
 {
-  "players": {},
+  "players": {
+    "eufinni": {
+      "until": 1796831387974
+    }
+  },
   "roles": {
     "admin": {
       "perms": [
