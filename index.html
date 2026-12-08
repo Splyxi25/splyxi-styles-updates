@@ -22,6 +22,14 @@
     box-shadow: 0 6px 24px rgba(92, 242, 154, .35); transition: transform .1s;
   }
   .dl:hover { transform: scale(1.03); }
+  .pick { text-align: center; margin: 0 0 14px; font-size: 18px; font-weight: 700; }
+  .vers { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .vers button {
+    font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+    background: #1c1d22; color: #eceef2; border: 2px solid #2e3038; border-radius: 12px; padding: 10px 18px;
+  }
+  .vers button.on { border-color: #c58cff; background: #2a1840; color: #c58cff; }
+  .hint { text-align: center; color: #a6aab4; font-size: 14px; margin: -6px 0 18px; }
   .ver { text-align: center; color: #a6aab4; font-size: 14px; margin-bottom: 32px; }
   .step {
     display: flex; gap: 16px; align-items: flex-start;
@@ -50,17 +58,25 @@
   <h1>SPLYXI STYLES</h1>
   <p class="sub">Die Minecraft-Mod für schöne Styles</p>
 
-  <a class="dl" href="https://github.com/Splyxi25/splyxi-styles-updates/releases/latest/download/splyxi-styles.jar">⬇ DOWNLOAD</a>
+  <div class="pick">1. Welche Minecraft-Version spielst du?</div>
+  <div class="vers" id="vers">
+    <button data-v="1.21.11" class="on">1.21.11</button>
+    <button data-v="26.1">26.1</button>
+    <button data-v="26.2">26.2</button>
+    <button data-v="26.3">26.3</button>
+  </div>
+  <div class="hint">Weißt du es nicht? Die Version steht im Launcher neben „Spielen“.</div>
+  <a class="dl" id="dl" href="https://github.com/Splyxi25/splyxi-styles-updates/releases/latest/download/splyxi-styles.jar">⬇ DOWNLOAD für 1.21.11</a>
   <div class="ver" id="ver">Immer die neueste Version</div>
 
   <div class="step">
     <div class="num">1</div>
     <div>
       <h2>Minecraft mit Fabric</h2>
-      <p>Du brauchst Minecraft <b>1.21.11</b> mit <b>Fabric</b>.<br>
+      <p>Du brauchst Minecraft <b class="mcv">1.21.11</b> mit <b>Fabric</b>.<br>
          Am einfachsten mit dem <a class="link" href="https://norisk.gg" target="_blank" rel="noopener">NoRisk Client</a>.</p>
       <p>Dazu brauchst du die <a class="link" href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a>
-         (auch in den mods-Ordner legen).</p>
+         für <b class="mcv">1.21.11</b> (auch in den mods-Ordner legen).</p>
     </div>
   </div>
 
@@ -68,7 +84,7 @@
     <div class="num">2</div>
     <div>
       <h2>Datei in den mods-Ordner</h2>
-      <p>Oben auf <b>DOWNLOAD</b> klicken. Die Datei <code>splyxi-styles.jar</code> in deinen mods-Ordner legen:</p>
+      <p>Oben auf <b>DOWNLOAD</b> klicken. Die Datei <code id="fname">splyxi-styles.jar</code> in deinen mods-Ordner legen:</p>
       <p>• Normal: <code>%appdata%\.minecraft\mods</code><br>
          • NoRisk: in deinem Profil im Ordner <code>custom_mods</code></p>
     </div>
@@ -98,10 +114,31 @@
   <footer>Splyxi Styles</footer>
 </main>
 <script>
+  // Versions-Auswahl: 1.21.11 = splyxi-styles.jar, sonst splyxi-styles-<version>.jar
+  const base = "https://github.com/Splyxi25/splyxi-styles-updates/releases/latest/download/";
+  let assets = null, cur = "1.21.11"; // Dateien der neuesten Version (von GitHub)
+  function pick(v) {
+    cur = v;
+    const f = v === "1.21.11" ? "splyxi-styles.jar" : "splyxi-styles-" + v + ".jar";
+    const dl = document.getElementById("dl");
+    const missing = assets && !assets.includes(f);
+    dl.href = missing ? "#" : base + f;
+    dl.style.opacity = missing ? "0.45" : "";
+    dl.style.pointerEvents = missing ? "none" : "";
+    dl.textContent = missing ? "Für " + v + " kommt es bald – noch nicht freigegeben" : "⬇ DOWNLOAD für " + v;
+    document.getElementById("fname").textContent = f;
+    document.querySelectorAll(".mcv").forEach(e => e.textContent = v);
+    document.querySelectorAll("#vers button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  }
+  document.querySelectorAll("#vers button").forEach(b => b.addEventListener("click", () => pick(b.dataset.v)));
   // Zeigt den Namen der neuesten Version (z. B. V7.4) unter dem Knopf
   fetch("https://api.github.com/repos/Splyxi25/splyxi-styles-updates/releases/latest")
     .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d && d.name) document.getElementById("ver").textContent = "Neueste Version: " + d.name; })
+    .then(d => {
+      if (!d) return;
+      if (d.name) document.getElementById("ver").textContent = "Neueste Version: " + d.name;
+      if (Array.isArray(d.assets)) { assets = d.assets.map(a => a.name); pick(cur); }
+    })
     .catch(() => {});
 </script>
 </body>
