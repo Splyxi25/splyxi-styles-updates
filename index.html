@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splyxi Styles – Download</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #2a1840 0%, #111214 60%);
+    color: #eceef2; display: flex; justify-content: center; padding: 32px 16px;
+  }
+  main { width: 100%; max-width: 620px; }
+  h1 { text-align: center; font-size: 40px; margin: 8px 0 4px; letter-spacing: 1px; color: #c58cff; }
+  .sub { text-align: center; color: #a6aab4; margin: 0 0 28px; font-size: 17px; }
+  .dl {
+    display: block; text-align: center; text-decoration: none;
+    background: #5cf29a; color: #0d1a12; font-weight: 800; font-size: 30px;
+    padding: 22px; border-radius: 16px; margin-bottom: 10px;
+    box-shadow: 0 6px 24px rgba(92, 242, 154, .35); transition: transform .1s;
+  }
+  .dl:hover { transform: scale(1.03); }
+  .ver { text-align: center; color: #a6aab4; font-size: 14px; margin-bottom: 32px; }
+  .step {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: #1c1d22; border: 1px solid #2e3038; border-radius: 14px;
+    padding: 18px; margin-bottom: 14px;
+  }
+  .num {
+    flex: 0 0 44px; height: 44px; border-radius: 50%;
+    background: #c58cff; color: #111214; font-weight: 800; font-size: 22px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h2 { margin: 2px 0 6px; font-size: 20px; }
+  .step p { margin: 4px 0; color: #c9ccd4; line-height: 1.5; }
+  .step > div:last-child { min-width: 0; }
+  code { word-break: break-all; background: #2a2c34; padding: 2px 7px; border-radius: 6px; color: #ffc23a; font-size: 15px; }
+  a.link { color: #8fd0ff; }
+  .warn {
+    background: #3a1616; border: 1px solid #ff4040; color: #ffb0b0;
+    border-radius: 14px; padding: 16px; margin-top: 20px; font-size: 16px; line-height: 1.5;
+  }
+  footer { text-align: center; color: #6c707a; font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SPLYXI STYLES</h1>
+  <p class="sub">Die Minecraft-Mod für schöne Styles</p>
+
+  <a class="dl" href="https://github.com/Splyxi25/splyxi-styles-updates/releases/latest/download/splyxi-styles.jar">⬇ DOWNLOAD</a>
+  <div class="ver" id="ver">Immer die neueste Version</div>
+
+  <div class="step">
+    <div class="num">1</div>
+    <div>
+      <h2>Minecraft mit Fabric</h2>
+      <p>Du brauchst Minecraft <b>1.21.11</b> mit <b>Fabric</b>.<br>
+         Am einfachsten mit dem <a class="link" href="https://norisk.gg" target="_blank" rel="noopener">NoRisk Client</a>.</p>
+      <p>Dazu brauchst du die <a class="link" href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a>
+         (auch in den mods-Ordner legen).</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">2</div>
+    <div>
+      <h2>Datei in den mods-Ordner</h2>
+      <p>Oben auf <b>DOWNLOAD</b> klicken. Die Datei <code>splyxi-styles.jar</code> in deinen mods-Ordner legen:</p>
+      <p>• Normal: <code>%appdata%\.minecraft\mods</code><br>
+         • NoRisk: in deinem Profil im Ordner <code>custom_mods</code></p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">3</div>
+    <div>
+      <h2>Starten und F9 drücken</h2>
+      <p>Minecraft starten. Im Spiel <b>F9</b> drücken – dann geht das Menü auf.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">4</div>
+    <div>
+      <h2>Freischalten</h2>
+      <p>Beim ersten Mal musst du freigeschaltet werden. Das Menü zeigt dir einen <b>Code</b>.</p>
+      <p>Schick den Code an <b>Splyxi25</b> – oder bezahl im Spiel auf HugoSMP mit <code>/pay</code> (steht im Menü).
+         Danach bist du für immer frei.</p>
+    </div>
+  </div>
+
+  <div class="warn">⚠ Nur <b>eine</b> Splyxi-Styles-Datei im mods-Ordner haben. Alte Dateien löschen!<br>
+    Updates kommen danach von selbst – du musst nie wieder etwas herunterladen.</div>
+
+  <footer>Splyxi Styles</footer>
+</main>
+<script>
+  // Zeigt den Namen der neuesten Version (z. B. V7.4) unter dem Knopf
+  fetch("https://api.github.com/repos/Splyxi25/splyxi-styles-updates/releases/latest")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.name) document.getElementById("ver").textContent = "Neueste Version: " + d.name; })
+    .catch(() => {});
+</script>
+</body>
+</html>
