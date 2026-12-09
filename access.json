@@ -17,7 +17,9 @@
         "kein_limit",
         "ohne_passwort"
       ],
-      "members": []
+      "members": [
+        "eufinni"
+      ]
     },
     "mod": {
       "perms": [
@@ -25,7 +27,6 @@
         "ohne_passwort"
       ],
       "members": [
-        "eufinni",
         "joiny_12",
         "louis_steezer999"
       ]
